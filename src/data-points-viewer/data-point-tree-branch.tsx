@@ -29,22 +29,41 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
       uniqueKey: `${child.id}${child.order}${child.label}`
     }));
 
+  const displayLabel = label || node.dataPoint.label || node.dataPoint.name;
+  const visualButtons = (
+    <span>
+      {node.visuals.map((visual) => (
+        <button
+          key={`${node.dataPoint.id}-${visual}`}
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            onOpenVisual(node.dataPoint.name, visual);
+          }}
+        >
+          {visual}
+        </button>
+      ))}
+    </span>
+  );
+
+  if (children.length === 0) {
+    return (
+      <li>
+        <div>
+          <span>{displayLabel}</span>
+          {visualButtons}
+        </div>
+      </li>
+    );
+  }
+
   return (
     <li>
-      <details open>
+      <details>
         <summary>
-          <span>{label || node.dataPoint.name}</span>
-          <span>
-            {node.visuals.map((visual) => (
-              <button
-                key={`${node.dataPoint.id}-${visual}`}
-                type="button"
-                onClick={() => onOpenVisual(node.dataPoint.name, visual)}
-              >
-                {visual}
-              </button>
-            ))}
-          </span>
+          <span>{displayLabel}</span>
+          {visualButtons}
         </summary>
         <ul>
           {children.map((child) => tree[child.id]

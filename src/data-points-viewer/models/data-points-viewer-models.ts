@@ -13,7 +13,7 @@ export interface DataPointChild {
 export interface DataPoint {
   id: string;
   label: string;
-  parentIds?: string[];
+  parentId?: string | null;
   children?: DataPointChild[];
   name: string;
 }
@@ -21,8 +21,8 @@ export interface DataPoint {
 export interface ApiDataPoint {
   id: string;
   label: string;
-  parentsIds?: string[];
-  children?: DataPointChild[];
+  parentId?: string | null;
+  children?: Record<string, DataPointChild> | DataPointChild[] | null;
   name: string;
 }
 
@@ -32,21 +32,23 @@ export interface DataPointVisualsModel {
 }
 
 export interface DataPointTreeResult {
-  file: string;
-  totalDataPointsCount: number;
-  matchingDataPointsCount: number;
-  coverage: number;
   tree: Record<string, DataPointVisualsModel>;
   description: string;
 }
 
+export interface DefaultTreeResponse {
+  tree: DataPointTreeResult;
+  allTreeNames: string[];
+}
+
 export interface ApiDataPointTreeResult {
-  file: string;
-  totalTreeFactsCount: number;
-  matchingFactsCount: number;
-  coverage: number;
   description: string;
   tree: Record<string, { factNode: ApiDataPoint; visuals: DataPointVisual[] }>;
+}
+
+export interface ApiGetDefaultTreeResponse {
+  defaultTree: ApiDataPointTreeResult | null;
+  allTreeNames: string[];
 }
 
 export interface DataPointsViewerProps {
