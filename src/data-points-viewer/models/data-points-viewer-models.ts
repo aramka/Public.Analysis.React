@@ -5,22 +5,20 @@ export enum DataPointVisual {
 }
 
 export interface DataPointChild {
-  id: string;
-  label: string;
   order: number;
 }
 
-export interface DataPoint {
+export interface ApiDataPoint {
   id: string;
   label: string;
-  parentId?: string | null;
-  children?: Record<string, DataPointChild> | DataPointChild[] | null;
-  name: string;
+  description: string;
+  parentId: string | null;
+  children: Record<string, DataPointChild> | null;
 }
 
 export interface DataPointTree {
   description: string;
-  tree: Record<string, { factNode: DataPoint; visuals: DataPointVisual[] }>;
+  tree: Record<string, { factNode: ApiDataPoint; visuals: DataPointVisual[] }>;
 }
 
 export interface ApiGetDefaultTreeResponse {

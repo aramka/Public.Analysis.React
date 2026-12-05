@@ -38,43 +38,43 @@ export const dataPointsService = {
         [rootSummaryId]: {
           factNode: {
             id: rootSummaryId,
-            name: rootSummaryId,
             label: `${treeName} Summary (${entityType}: ${entity})`,
+            description: `${treeName} Summary`,
             parentId: null,
-            children: [
-              { id: childPrimaryId, label: `${treeName} Primary Component`, order: 1 },
-              { id: childSecondaryId, label: `${treeName} Secondary Component`, order: 2 }
-            ]
+            children: {
+              [childPrimaryId]: { order: 1 },
+              [childSecondaryId]: { order: 2 }
+            }
           },
           visuals: [DataPointVisual.TimeSeries]
         },
         [childPrimaryId]: {
           factNode: {
             id: childPrimaryId,
-            name: childPrimaryId,
             label: `${treeName} Primary Component`,
+            description: `${treeName} Primary Component`,
             parentId: rootSummaryId,
-            children: []
+            children: {}
           },
           visuals: [DataPointVisual.TimeSeries]
         },
         [childSecondaryId]: {
           factNode: {
             id: childSecondaryId,
-            name: childSecondaryId,
             label: `${treeName} Secondary Component`,
+            description: `${treeName} Secondary Component`,
             parentId: rootSummaryId,
-            children: []
+            children: {}
           },
           visuals: [DataPointVisual.TimeSeries]
         },
         [rootTotalId]: {
           factNode: {
             id: rootTotalId,
-            name: rootTotalId,
             label: `${treeName} Total (${entity})`,
+            description: `${treeName} Total`,
             parentId: null,
-            children: []
+            children: {}
           },
           visuals: [DataPointVisual.TimeSeries]
         }

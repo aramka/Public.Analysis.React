@@ -206,10 +206,9 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                                         {roots.map(([key, node]) => (
                                             <DataPointTreeBranch
                                                 key={`${dataPointsViewerModel.id}-${key}`}
-                                                nodeId={node.factNode.id || key}
+                                                nodeId={node.factNode.id}
                                                 tree={dataPointsViewerModel.tree!.tree}
                                                 onOpenVisual={(dataPointName, visual) => setSelectedVisual({ dataPointName, visual })}
-                                                label={node.factNode.label}
                                             />
                                         ))}
                                     </ul>

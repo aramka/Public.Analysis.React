@@ -8,36 +8,22 @@ interface DataPointTreeBranchProps {
   nodeId: string;
   tree: DataPointTree["tree"];
   onOpenVisual: (dataPointName: string, visual: DataPointVisual) => void;
-  label?: string;
 }
 
 export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
   nodeId,
   tree,
-  onOpenVisual,
-  label
+  onOpenVisual
 }) => {
   const node = tree[nodeId];
   if (!node) {
     return null;
   }
 
-  const rawChildren = node.factNode.children;
-  const childrenList = Array.isArray(rawChildren)
-    ? rawChildren
-    : Object.values(rawChildren ?? {});
-  const children = childrenList
-    .map((child) => ({
-      ...child,
-      label: child.label || tree[child.id]?.factNode.label || child.id
-    }))
-    .sort((left, right) => left.order - right.order)
-    .map((child) => ({
-      ...child,
-      uniqueKey: `${child.id}${child.order}${child.label}`
-    }));
+  const children = Object.entries(node.factNode.children ?? {})
+    .sort(([, left], [, right]) => left.order - right.order)
+    .map(([childId]) => childId);
 
-  const displayLabel = label || node.factNode.label || node.factNode.name;
   const visualButtons = (
     <span>
       {node.visuals.map((visual) => (
@@ -46,7 +32,7 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
           type="button"
           onClick={(event) => {
             event.stopPropagation();
-            onOpenVisual(node.factNode.name, visual);
+            onOpenVisual(node.factNode.id, visual);
           }}
         >
           {visual}
@@ -59,7 +45,7 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
     return (
       <li>
         <div>
-          <span>{displayLabel}</span>
+          <span>{node.factNode.label}</span>
           {visualButtons}
         </div>
       </li>
@@ -70,21 +56,20 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
     <li>
       <details>
         <summary>
-          <span>{displayLabel}</span>
+          <span>{node.factNode.label}</span>
           {visualButtons}
         </summary>
         <ul>
-          {children.map((child) => tree[child.id]
+          {children.map((childId) => tree[childId]
             ? (
               <DataPointTreeBranch
-                key={child.uniqueKey}
-                nodeId={child.id}
+                key={childId}
+                nodeId={childId}
                 tree={tree}
                 onOpenVisual={onOpenVisual}
-                label={child.label}
               />
             )
-            : <li key={child.uniqueKey}>Not found in tree: {child.id} | {child.label}</li>)}
+            : <li key={childId}>Not found in tree: {childId}</li>)}
         </ul>
       </details>
     </li>
