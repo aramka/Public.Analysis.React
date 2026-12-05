@@ -1,12 +1,12 @@
 import React from "react";
 import {
-  ApiDataPointTreeResult,
+  DataPointTree,
   DataPointVisual
 } from "./models/data-points-viewer-models";
 
 interface DataPointTreeBranchProps {
   nodeId: string;
-  tree: ApiDataPointTreeResult["tree"];
+  tree: DataPointTree["tree"];
   onOpenVisual: (dataPointName: string, visual: DataPointVisual) => void;
   label?: string;
 }

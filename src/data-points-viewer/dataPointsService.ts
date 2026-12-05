@@ -2,7 +2,7 @@ import { EntityType } from "../models/entity-type";
 import { endpointUrls } from "../services/endPointUrls";
 import { ServiceResponse } from "../services/models/service-response";
 import {
-  ApiDataPointTreeResult,
+  DataPointTree,
   ApiGetDefaultTreeResponse,
   DataPointVisual
 } from "./models/data-points-viewer-models";
@@ -26,13 +26,13 @@ export const dataPointsService = {
     entityType: EntityType,
     entity: string,
     treeName: string
-  ): Promise<ServiceResponse<ApiDataPointTreeResult>> {
+  ): Promise<ServiceResponse<DataPointTree>> {
     const rootSummaryId = `${treeName}_MockRootSummary`;
     const childPrimaryId = `${treeName}_MockChildPrimary`;
     const childSecondaryId = `${treeName}_MockChildSecondary`;
     const rootTotalId = `${treeName}_MockRootTotal`;
 
-    const mockTree: ApiDataPointTreeResult = {
+    const mockTree: DataPointTree = {
       description: treeName,
       tree: {
         [rootSummaryId]: {

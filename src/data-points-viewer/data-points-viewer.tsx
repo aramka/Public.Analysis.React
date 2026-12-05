@@ -7,18 +7,18 @@ import { dataPointsService } from "./dataPointsService";
 import { ViewActions } from "../view-actions/view-actions";
 import { DataPointTreeBranch } from "./data-point-tree-branch";
 import {
-    ApiDataPointTreeResult,
+    DataPointTree,
     DataPointVisual,
     DataPointsViewerProps,
     SelectedDataPointVisual
 } from "./models/data-points-viewer-models";
 import "./data-points-viewer.css";
 
-interface TreeDisplayItem {
+interface DataPointsViewerModel {
     id: string;
-    title: string;
+    // title: string;
     treeName: string;
-    treeResult: ApiDataPointTreeResult | null;
+    tree: DataPointTree | null;
     isOpen: boolean;
     loading: boolean;
     error: string | null;
@@ -33,7 +33,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
     entity: entityProp
 }) =>{
     const [selectedVisual, setSelectedVisual] = useState<SelectedDataPointVisual | null>(null);
-    const [treeItems, setTreeItems] = useState<TreeDisplayItem[]>([]);
+    const [dataPointsViewerModels, setDataPointsViewerModels] = useState<DataPointsViewerModel[]>([]);
     const dialogRef = useRef<HTMLDialogElement>(null);
     const routeParams = useParams();
     const entity = entityProp ?? routeParams.entity ?? "";
@@ -48,7 +48,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
         const defaultTreeResponse = serviceResponse?.responseData;
         const defaultTree = defaultTreeResponse?.defaultTree;
         if (!defaultTree) {
-            setTreeItems([]);
+            setDataPointsViewerModels([]);
             return;
         }
 
@@ -57,12 +57,12 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             (treeName) => !normalizedDefaultName || normalizeTreeIdentifier(treeName) !== normalizedDefaultName
         );
 
-        setTreeItems([
+        setDataPointsViewerModels([
             {
                 id: "__default__",
-                title: defaultTree.description || "Default Tree",
+                // title: defaultTree.description || "Default Tree",
                 treeName: defaultTree.description || "default",
-                treeResult: defaultTree,
+                tree: defaultTree,
                 isOpen: true,
                 loading: false,
                 error: null
@@ -71,7 +71,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                 id: `tree:${treeName}`,
                 title: treeName,
                 treeName,
-                treeResult: null,
+                tree: null,
                 isOpen: false,
                 loading: false,
                 error: null
@@ -91,13 +91,13 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
         };
     }, [selectedVisual]);
 
-    const handleTreeSummaryClick = async (item: TreeDisplayItem) => {
+    const handleTreeSummaryClick = async (item: DataPointsViewerModel) => {
         if (item.loading) {
             return;
         }
 
-        if (item.treeResult !== null) {
-            setTreeItems((currentItems) =>
+        if (item.tree !== null) {
+            setDataPointsViewerModels((currentItems) =>
                 currentItems.map((current) =>
                     current.id === item.id
                         ? { ...current, isOpen: !current.isOpen }
@@ -107,7 +107,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             return;
         }
 
-        setTreeItems((currentItems) =>
+        setDataPointsViewerModels((currentItems) =>
             currentItems.map((current) =>
                 current.id === item.id
                     ? { ...current, isOpen: true, loading: true, error: null }
@@ -119,7 +119,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             const response = await dataPointsService.getTree(entityType, entity, item.treeName);
             if (!response.responseData) {
                 const errorMessage = response.validationErrors.join(", ") || "No data point tree available.";
-                setTreeItems((currentItems) =>
+                setDataPointsViewerModels((currentItems) =>
                     currentItems.map((current) =>
                         current.id === item.id
                             ? { ...current, loading: false, error: errorMessage }
@@ -130,13 +130,13 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             }
 
             const loadedTree = response.responseData;
-            setTreeItems((currentItems) =>
+            setDataPointsViewerModels((currentItems) =>
                 currentItems.map((current) =>
                     current.id === item.id
                         ? {
                             ...current,
-                            title: loadedTree.description || current.title,
-                            treeResult: loadedTree,
+                            title: loadedTree.description, // || current.title,
+                            tree: loadedTree,
                             isOpen: true,
                             loading: false,
                             error: null
@@ -146,7 +146,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             );
         } catch (err) {
             const errorMessage = err instanceof Error ? err.message : "Failed to load data point tree";
-            setTreeItems((currentItems) =>
+            setDataPointsViewerModels((currentItems) =>
                 currentItems.map((current) =>
                     current.id === item.id
                         ? { ...current, loading: false, error: errorMessage }
@@ -173,41 +173,41 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
 
     return (
         <div>
-            {treeItems.map((item) => {
-                const roots = item.treeResult
-                    ? Object.entries(item.treeResult.tree).filter(
-                        ([, node]) => !node.factNode.parentId || !(node.factNode.parentId in item.treeResult!.tree)
+            {dataPointsViewerModels.map((dataPointsViewerModel) => {
+                const roots = dataPointsViewerModel.tree
+                    ? Object.entries(dataPointsViewerModel.tree.tree).filter(
+                        ([, node]) => !node.factNode.parentId || !(node.factNode.parentId in dataPointsViewerModel.tree!.tree)
                     )
                     : [];
 
                 return (
-                    <details key={item.id} open={item.isOpen}>
+                    <details key={dataPointsViewerModel.id} open={dataPointsViewerModel.isOpen}>
                         <summary
                             className="data-points-viewer__tree-toggle"
                             onClick={(event) => {
                                 event.preventDefault();
-                                void handleTreeSummaryClick(item);
+                                void handleTreeSummaryClick(dataPointsViewerModel);
                             }}
                         >
                             <span className="data-points-viewer__tree-summary" role="heading" aria-level={2}>
-                                {item.treeResult?.description || item.title || "Data Point Tree"}
+                                {dataPointsViewerModel.tree?.description || "Data Point Tree"}
                             </span>
                         </summary>
-                        {item.isOpen && (
+                        {dataPointsViewerModel.isOpen && (
                             <section>
-                                {item.loading && (
+                                {dataPointsViewerModel.loading && (
                                     <div style={{ padding: "8px 0", color: "#666" }}>Loading tree...</div>
                                 )}
-                                {item.error && (
-                                    <div style={{ padding: "8px 0", color: "#ef4444" }}>Error: {item.error}</div>
+                                {dataPointsViewerModel.error && (
+                                    <div style={{ padding: "8px 0", color: "#ef4444" }}>Error: {dataPointsViewerModel.error}</div>
                                 )}
-                                {item.treeResult && (
+                                {dataPointsViewerModel.tree && (
                                     <ul>
                                         {roots.map(([key, node]) => (
                                             <DataPointTreeBranch
-                                                key={`${item.id}-${key}`}
+                                                key={`${dataPointsViewerModel.id}-${key}`}
                                                 nodeId={node.factNode.id || key}
-                                                tree={item.treeResult!.tree}
+                                                tree={dataPointsViewerModel.tree!.tree}
                                                 onOpenVisual={(dataPointName, visual) => setSelectedVisual({ dataPointName, visual })}
                                                 label={node.factNode.label}
                                             />
