@@ -8,7 +8,7 @@ export interface DataPointChild {
   order: number;
 }
 
-export interface ApiDataPoint {
+export interface DataPoint {
   id: string;
   label: string;
   description: string;
@@ -18,7 +18,7 @@ export interface ApiDataPoint {
 
 export interface DataPointTree {
   description: string;
-  tree: Record<string, { factNode: ApiDataPoint; visuals: DataPointVisual[] }>;
+  tree: Record<string, { factNode: DataPoint; visuals: DataPointVisual[] }>;
 }
 
 export interface ApiGetDefaultTreeResponse {
