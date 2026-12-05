@@ -7,7 +7,7 @@ import { dataPointsService } from "./dataPointsService";
 import { ViewActions } from "../view-actions/view-actions";
 import { DataPointTreeBranch } from "./data-point-tree-branch";
 import {
-    DataPointTreeResult,
+    ApiDataPointTreeResult,
     DataPointVisual,
     DataPointsViewerProps,
     SelectedDataPointVisual
@@ -18,7 +18,7 @@ interface TreeDisplayItem {
     id: string;
     title: string;
     treeName: string;
-    treeResult: DataPointTreeResult | null;
+    treeResult: ApiDataPointTreeResult | null;
     isOpen: boolean;
     loading: boolean;
     error: string | null;
@@ -46,14 +46,14 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
 
     useEffect(() => {
         const defaultTreeResponse = serviceResponse?.responseData;
-        if (!defaultTreeResponse) {
+        const defaultTree = defaultTreeResponse?.defaultTree;
+        if (!defaultTree) {
             setTreeItems([]);
             return;
         }
 
-        const { tree: defaultTree, allTreeNames } = defaultTreeResponse;
         const normalizedDefaultName = normalizeTreeIdentifier(defaultTree.description);
-        const remainingTreeNames = allTreeNames.filter(
+        const remainingTreeNames = (defaultTreeResponse.allTreeNames ?? []).filter(
             (treeName) => !normalizedDefaultName || normalizeTreeIdentifier(treeName) !== normalizedDefaultName
         );
 
@@ -176,7 +176,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             {treeItems.map((item) => {
                 const roots = item.treeResult
                     ? Object.entries(item.treeResult.tree).filter(
-                        ([, node]) => !node.dataPoint.parentId || !(node.dataPoint.parentId in item.treeResult!.tree)
+                        ([, node]) => !node.factNode.parentId || !(node.factNode.parentId in item.treeResult!.tree)
                     )
                     : [];
 
@@ -206,10 +206,10 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                                         {roots.map(([key, node]) => (
                                             <DataPointTreeBranch
                                                 key={`${item.id}-${key}`}
-                                                nodeId={node.dataPoint.id}
+                                                nodeId={node.factNode.id || key}
                                                 tree={item.treeResult!.tree}
                                                 onOpenVisual={(dataPointName, visual) => setSelectedVisual({ dataPointName, visual })}
-                                                label={node.dataPoint.label}
+                                                label={node.factNode.label}
                                             />
                                         ))}
                                     </ul>

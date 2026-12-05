@@ -1,12 +1,12 @@
 import React from "react";
 import {
-  DataPointVisual,
-  DataPointVisualsModel
+  ApiDataPointTreeResult,
+  DataPointVisual
 } from "./models/data-points-viewer-models";
 
 interface DataPointTreeBranchProps {
   nodeId: string;
-  tree: Record<string, DataPointVisualsModel>;
+  tree: ApiDataPointTreeResult["tree"];
   onOpenVisual: (dataPointName: string, visual: DataPointVisual) => void;
   label?: string;
 }
@@ -22,23 +22,31 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
     return null;
   }
 
-  const children = [...(node.dataPoint.children ?? [])]
+  const rawChildren = node.factNode.children;
+  const childrenList = Array.isArray(rawChildren)
+    ? rawChildren
+    : Object.values(rawChildren ?? {});
+  const children = childrenList
+    .map((child) => ({
+      ...child,
+      label: child.label || tree[child.id]?.factNode.label || child.id
+    }))
     .sort((left, right) => left.order - right.order)
     .map((child) => ({
       ...child,
       uniqueKey: `${child.id}${child.order}${child.label}`
     }));
 
-  const displayLabel = label || node.dataPoint.label || node.dataPoint.name;
+  const displayLabel = label || node.factNode.label || node.factNode.name;
   const visualButtons = (
     <span>
       {node.visuals.map((visual) => (
         <button
-          key={`${node.dataPoint.id}-${visual}`}
+          key={`${nodeId}-${visual}`}
           type="button"
           onClick={(event) => {
             event.stopPropagation();
-            onOpenVisual(node.dataPoint.name, visual);
+            onOpenVisual(node.factNode.name, visual);
           }}
         >
           {visual}

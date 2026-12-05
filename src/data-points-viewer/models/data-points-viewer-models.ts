@@ -10,35 +10,12 @@ export interface DataPointChild {
   order: number;
 }
 
-export interface DataPoint {
-  id: string;
-  label: string;
-  parentId?: string | null;
-  children?: DataPointChild[];
-  name: string;
-}
-
 export interface ApiDataPoint {
   id: string;
   label: string;
   parentId?: string | null;
   children?: Record<string, DataPointChild> | DataPointChild[] | null;
   name: string;
-}
-
-export interface DataPointVisualsModel {
-  dataPoint: DataPoint;
-  visuals: DataPointVisual[];
-}
-
-export interface DataPointTreeResult {
-  tree: Record<string, DataPointVisualsModel>;
-  description: string;
-}
-
-export interface DefaultTreeResponse {
-  tree: DataPointTreeResult;
-  allTreeNames: string[];
 }
 
 export interface ApiDataPointTreeResult {
