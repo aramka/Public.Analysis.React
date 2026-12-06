@@ -69,7 +69,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             },
             ...remainingTreeNames.map((treeName) => ({
                 id: `tree:${treeName}`,
-                title: treeName,
+                // title: treeName,
                 treeName,
                 tree: null,
                 isOpen: false,
@@ -190,7 +190,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                             }}
                         >
                             <span className="data-points-viewer__tree-summary" role="heading" aria-level={2}>
-                                {dataPointsViewerModel.tree?.description || "Data Point Tree"}
+                                {dataPointsViewerModel.tree?.description || dataPointsViewerModel.treeName || "Data Point Tree"}
                             </span>
                         </summary>
                         {dataPointsViewerModel.isOpen && (
