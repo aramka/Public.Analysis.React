@@ -17,5 +17,8 @@ export const endpointUrls = {
   },
   getDefaultTree(entityType: EntityType, entity: string) {
     return `${this.publicAnalysisBaseUrl}/${entityType}/${encodeURIComponent(entity)}/default/tree`;
+  },
+  getTree(entityType: EntityType, entity: string, treeId: string) {
+    return `${this.publicAnalysisBaseUrl}/${entityType}/${encodeURIComponent(entity)}/tree/${encodeURIComponent(treeId)}`;
   }
 };

@@ -21,9 +21,14 @@ export interface DataPointTree {
   tree: Record<string, { factNode: DataPoint; visuals: DataPointVisual[] }>;
 }
 
+export interface TreeDescriptor {
+  description: string;
+  id: string;
+}
+
 export interface ApiGetDefaultTreeResponse {
   defaultTree: DataPointTree | null;
-  allTreeNames: string[];
+  allTreeNames: TreeDescriptor[];
 }
 
 export interface DataPointsViewerProps {

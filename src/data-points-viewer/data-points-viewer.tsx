@@ -18,6 +18,7 @@ interface DataPointsViewerModel {
     id: string;
     // title: string;
     treeName: string;
+    treeId: string | null;
     tree: DataPointTree | null;
     isOpen: boolean;
     loading: boolean;
@@ -54,7 +55,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
 
         const normalizedDefaultName = normalizeTreeIdentifier(defaultTree.description);
         const remainingTreeNames = (defaultTreeResponse.allTreeNames ?? []).filter(
-            (treeName) => !normalizedDefaultName || normalizeTreeIdentifier(treeName) !== normalizedDefaultName
+            (tree) => !normalizedDefaultName || normalizeTreeIdentifier(tree.description) !== normalizedDefaultName
         );
 
         setDataPointsViewerModels([
@@ -62,15 +63,17 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                 id: "__default__",
                 // title: defaultTree.description || "Default Tree",
                 treeName: defaultTree.description || "default",
+                treeId: null,
                 tree: defaultTree,
                 isOpen: true,
                 loading: false,
                 error: null
             },
-            ...remainingTreeNames.map((treeName) => ({
-                id: `tree:${treeName}`,
-                // title: treeName,
-                treeName,
+            ...remainingTreeNames.map((treeDescriptor) => ({
+                id: `tree:${treeDescriptor.id}`,
+                // title: treeDescriptor.description,
+                treeName: treeDescriptor.description,
+                treeId: treeDescriptor.id,
                 tree: null,
                 isOpen: false,
                 loading: false,
@@ -116,7 +119,11 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
         );
 
         try {
-            const response = await dataPointsService.getTree(entityType, entity, item.treeName);
+            const response = await dataPointsService.getTree(
+                entityType,
+                entity,
+                item.treeId ?? item.treeName
+            );
             if (!response.responseData) {
                 const errorMessage = response.validationErrors.join(", ") || "No data point tree available.";
                 setDataPointsViewerModels((currentItems) =>
