@@ -8,12 +8,9 @@ export const endpointUrls = {
   fetchTickerConceptMetas(ticker: string) {
     return `${this.publicAnalysisBaseUrl}/concept-metas/${ticker}`;
   },
-  search(query: string, searchType?: string) {
-    const searchParams = new URLSearchParams({ query });
-    if (searchType !== undefined) {
-      searchParams.set("search-type", searchType);
-    }
-    return `${this.publicAnalysisBaseUrl}/search?${searchParams.toString()}`;
+  search(query: string, entityType: EntityType) {
+    const searchParams = new URLSearchParams({ prefix: query });
+    return `${this.publicAnalysisBaseUrl}/${entityType}/search?${searchParams.toString()}`;
   },
   getDefaultTree(entityType: EntityType, entity: string) {
     return `${this.publicAnalysisBaseUrl}/${entityType}/${encodeURIComponent(entity)}/default/tree`;
