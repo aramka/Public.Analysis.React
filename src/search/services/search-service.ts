@@ -24,7 +24,7 @@ const mappers: Record<EntityType, SearchMapper> = {
       return {
         entityType: EntityType.Ticker,
         entity: ticker,
-        label: `${title} ${cik_str}`,
+        label: `${ticker} ${title}`,
       };
     }),
 };

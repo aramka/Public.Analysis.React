@@ -183,10 +183,10 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
             {dataPointsViewerModels.map((dataPointsViewerModel) => {
                 const roots = dataPointsViewerModel.tree
                     ? Object.entries(dataPointsViewerModel.tree.tree).filter(
-                        ([, node]) => !node.factNode.parentId || !(node.factNode.parentId in dataPointsViewerModel.tree!.tree)
+                        ([, node]) => !node.dataPointNode.parentId || !(node.dataPointNode.parentId in dataPointsViewerModel.tree!.tree)
                     ).sort(([, left], [, right]) => {
-                        const leftOrder = left.factNode.order;
-                        const rightOrder = right.factNode.order;
+                        const leftOrder = left.dataPointNode.order;
+                        const rightOrder = right.dataPointNode.order;
                         if (leftOrder === null) {
                             return rightOrder === null ? 0 : 1;
                         }
@@ -223,7 +223,7 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                                         {roots.map(([key, node]) => (
                                             <DataPointTreeBranch
                                                 key={`${dataPointsViewerModel.id}-${key}`}
-                                                nodeId={node.factNode.id}
+                                                nodeId={node.dataPointNode.id}
                                                 tree={dataPointsViewerModel.tree!.tree}
                                                 onOpenVisual={(dataPointName, visual) => setSelectedVisual({ dataPointName, visual })}
                                             />

@@ -20,7 +20,7 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
     return null;
   }
 
-  const children = Object.entries(node.factNode.children ?? {})
+  const children = Object.entries(node.dataPointNode.children ?? {})
     .sort(([, left], [, right]) => left.order - right.order)
     .map(([childId]) => childId);
 
@@ -32,7 +32,7 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
           type="button"
           onClick={(event) => {
             event.stopPropagation();
-            onOpenVisual(node.factNode.id, visual);
+            onOpenVisual(node.dataPointNode.id, visual);
           }}
         >
           {visual}
@@ -45,7 +45,7 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
     return (
       <li>
         <div>
-          <span>{node.factNode.label}</span>
+          <span>{node.dataPointNode.label}</span>
           {visualButtons}
         </div>
       </li>
@@ -56,7 +56,7 @@ export const DataPointTreeBranch: React.FC<DataPointTreeBranchProps> = ({
     <li>
       <details>
         <summary>
-          <span>{node.factNode.label}</span>
+          <span>{node.dataPointNode.label}</span>
           {visualButtons}
         </summary>
         <ul>

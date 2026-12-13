@@ -19,7 +19,7 @@ export interface DataPoint {
 
 export interface DataPointTree {
   description: string;
-  tree: Record<string, { factNode: DataPoint; visuals: DataPointVisual[] }>;
+  tree: Record<string, { dataPointNode: DataPoint; visuals: DataPointVisual[] }>;
 }
 
 export interface TreeDescriptor {
