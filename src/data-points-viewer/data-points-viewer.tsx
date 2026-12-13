@@ -184,7 +184,17 @@ export const DataPointsViewer: React.FC<DataPointsViewerProps> = ({
                 const roots = dataPointsViewerModel.tree
                     ? Object.entries(dataPointsViewerModel.tree.tree).filter(
                         ([, node]) => !node.factNode.parentId || !(node.factNode.parentId in dataPointsViewerModel.tree!.tree)
-                    )
+                    ).sort(([, left], [, right]) => {
+                        const leftOrder = left.factNode.order;
+                        const rightOrder = right.factNode.order;
+                        if (leftOrder === null) {
+                            return rightOrder === null ? 0 : 1;
+                        }
+                        if (rightOrder === null) {
+                            return -1;
+                        }
+                        return leftOrder - rightOrder;
+                    })
                     : [];
 
                 return (

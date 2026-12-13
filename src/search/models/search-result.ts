@@ -6,4 +6,4 @@ export interface SearchResult {
   label: string;
 }
 
-export type SearchService = (query: string, searchType?: string) => Promise<SearchResult[]>;
+export type SearchService = (query: string, searchType?: string, limit?: number) => Promise<SearchResult[]>;

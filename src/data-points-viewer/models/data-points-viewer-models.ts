@@ -14,6 +14,7 @@ export interface DataPoint {
   description: string;
   parentId: string | null;
   children: Record<string, DataPointChild> | null;
+  order: number | null;
 }
 
 export interface DataPointTree {

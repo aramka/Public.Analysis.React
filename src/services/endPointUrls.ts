@@ -8,8 +8,8 @@ export const endpointUrls = {
   fetchTickerConceptMetas(ticker: string) {
     return `${this.publicAnalysisBaseUrl}/concept-metas/${ticker}`;
   },
-  search(query: string, entityType: EntityType) {
-    const searchParams = new URLSearchParams({ prefix: query });
+  search(query: string, entityType: EntityType, limit = 5) {
+    const searchParams = new URLSearchParams({ prefix: query, limit: String(limit) });
     return `${this.publicAnalysisBaseUrl}/${entityType}/search?${searchParams.toString()}`;
   },
   getDefaultTree(entityType: EntityType, entity: string) {

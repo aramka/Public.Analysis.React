@@ -6,11 +6,13 @@ import "./search.css";
 interface SearchProps {
   onSelect: (result: SearchResult) => void;
   searchType?: string;
+  limit?: number;
 }
 
 export const Search: React.FC<SearchProps> = ({
   onSelect,
-  searchType
+  searchType,
+  limit = 5
 }) => {
   const inputId = useId();
   const resultsId = useId();
@@ -78,7 +80,7 @@ export const Search: React.FC<SearchProps> = ({
     setLoading(true);
     setError(null);
 
-    searchService(searchQuery, searchType)
+    searchService(searchQuery, searchType, limit)
       .then((searchResults) => {
         if (isCurrentRequest) {
           setResults(searchResults);
@@ -98,7 +100,7 @@ export const Search: React.FC<SearchProps> = ({
     return () => {
       isCurrentRequest = false;
     };
-  }, [query, searchType, selectedResult]);
+  }, [query, searchType, limit, selectedResult]);
 
   return (
     <section
